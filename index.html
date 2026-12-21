@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111714">
-    <title>SANKETRA — Protection, Connected.</title>
+    <meta name="theme-color" content="#002b36">
+    <title>SANKETRA — Wearable-Based Personal Safety Project</title>
+    <meta name="description" content="SANKETRA is a design-stage wearable personal-safety project exploring a wrist gesture and manual SOS button for a proposed local alert. Hardware assembly and validation are pending.">
     <script>
       (function () {
         var root = document.documentElement;
@@ -42,6 +43,7 @@
     >
     <link rel="stylesheet" href="styles.css">
     <script src="theme.js" defer></script>
+    <script src="navigation.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -50,41 +52,218 @@
       <div class="site-header__inner container">
         <a class="wordmark" href="#main" aria-label="SANKETRA home">SANKETRA</a>
         <nav class="main-navigation" aria-label="Main navigation">
-          <ul class="main-navigation__list">
-            <li>
-              <button
-                class="theme-toggle"
-                id="theme-toggle"
-                type="button"
-                role="switch"
-                aria-checked="false"
-                aria-label="Light theme"
-              >
-                <span>Light</span>
-                <span class="theme-toggle__icons" aria-hidden="true">
-                  <svg class="icon icon--small theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <use href="#lucide-sun"></use>
-                  </svg>
-                  <svg class="icon icon--small theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <use href="#lucide-moon"></use>
-                  </svg>
-                </span>
-                <span class="switch-track" aria-hidden="true">
-                  <span class="switch-thumb"></span>
-                </span>
-              </button>
-            </li>
+          <ul class="main-navigation__list main-navigation__list--desktop">
+            <li><a class="main-navigation__link" href="#project">Project</a></li>
+            <li><a class="main-navigation__link" href="#system">System</a></li>
+            <li><a class="main-navigation__link" href="#technology">Technology</a></li>
+            <li><a class="main-navigation__link" href="#security">Security</a></li>
+            <li><a class="main-navigation__link" href="#status">Status</a></li>
           </ul>
+          <details class="mobile-navigation">
+            <summary class="mobile-navigation__summary">
+              <span>Menu</span>
+              <span class="mobile-navigation__icons" aria-hidden="true">
+                <svg class="icon icon--small mobile-navigation__icon--menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="#lucide-menu"></use>
+                </svg>
+                <svg class="icon icon--small mobile-navigation__icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <use href="#lucide-x"></use>
+                </svg>
+              </span>
+            </summary>
+            <ul class="main-navigation__list main-navigation__list--mobile">
+              <li><a class="main-navigation__link" href="#project">Project</a></li>
+              <li><a class="main-navigation__link" href="#system">System</a></li>
+              <li><a class="main-navigation__link" href="#technology">Technology</a></li>
+              <li><a class="main-navigation__link" href="#security">Security</a></li>
+              <li><a class="main-navigation__link" href="#status">Status</a></li>
+            </ul>
+          </details>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Light theme"
+          >
+            <span class="theme-toggle__icons" aria-hidden="true">
+              <svg class="icon icon--small theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <use href="#lucide-sun"></use>
+              </svg>
+              <svg class="icon icon--small theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <use href="#lucide-moon"></use>
+              </svg>
+            </span>
+          </button>
         </nav>
       </div>
     </header>
 
-    <main class="page-main" id="main">
+        <main class="page-main" id="main">
       <section class="hero page-section" aria-labelledby="page-title">
         <div class="container">
-          <p class="eyebrow">Connected safety technology</p>
-          <h1 class="page-title" id="page-title">Protection, <br>Connected.</h1>
+          <p class="eyebrow">Wearable-based personal safety project</p>
+          <h1 class="page-title" id="page-title">Protection,<br>Connected.</h1>
           <p class="supporting-statement">A connection that matters when it matters most.</p>
+          <p class="hero-description">SANKETRA explores a simple way to trigger a local alert through a deliberate wrist gesture or a manual SOS button.</p>
+          <p class="hero-status"><span class="badge">Physical build and validation pending</span></p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#system">Explore the system</a>
+            <a class="button button--text" href="#status">View project status</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="project" aria-labelledby="project-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">01 / THE INTENT</p>
+            <h2 class="section-heading" id="project-title">A more deliberate way to raise an alert.</h2>
+          </div>
+          <div class="content-grid">
+            <div>
+              <h3 class="component-heading">The problem</h3>
+              <p>In some situations, reaching for and operating a phone may be inconvenient. SANKETRA explores a wearable trigger that can be activated through a predefined wrist gesture, with a physical button as a separate manual input.</p>
+            </div>
+            <div>
+              <h3 class="component-heading">The design intent</h3>
+              <p>The proposed first build focuses on recognising one calibrated gesture, accepting a manual SOS input and giving clear local feedback. It is an engineering prototype design, not a deployed emergency service or certified safety product.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="system" aria-labelledby="system-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">02 / SYSTEM OVERVIEW</p>
+            <h2 class="section-heading" id="system-title">Two inputs. One local response.</h2>
+            <p class="section-lead">The proposed first build has two independent trigger paths that converge on an ESP32-C3. Its local buzzer and LED response is designed to work without Wi-Fi or internet.</p>
+          </div>
+
+          <div class="system-flow" aria-label="Proposed first-build signal path">
+            <div class="system-flow__inputs">
+              <article class="flow-step">
+                <p class="technical-label">INPUT 01 / MOTION</p>
+                <h3 class="component-heading">Wrist gesture</h3>
+                <p>MPU6050 motion readings are intended to be checked against a calibrated threshold and time window. Calibration and testing are pending.</p>
+              </article>
+              <article class="flow-step">
+                <p class="technical-label">INPUT 02 / MANUAL</p>
+                <h3 class="component-heading">SOS button</h3>
+                <p>A physical button is planned as an independent manual trigger. Its behavior and input validation are not yet tested.</p>
+              </article>
+            </div>
+
+            <div class="flow-connector" aria-hidden="true"></div>
+
+            <div class="flow-controller">
+              <p class="technical-label">CONTROL / RULE-BASED LOGIC</p>
+              <strong>ESP32-C3</strong>
+              <span>Validate trigger · manage alert state</span>
+            </div>
+
+            <div class="flow-connector" aria-hidden="true"></div>
+
+            <div class="system-flow__outputs">
+              <div class="flow-output">
+                <span class="output-mark" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="component-heading">Buzzer</h3>
+                  <p>Audible local feedback</p>
+                </div>
+              </div>
+              <div class="flow-output">
+                <span class="output-mark" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="component-heading">LED</h3>
+                  <p>Visible local feedback</p>
+                </div>
+              </div>
+            </div>
+            <p class="flow-status">First-build design path · physical assembly and validation pending</p>
+          </div>
+
+          <div class="planned-path">
+            <div>
+              <p class="technical-label">PLANNED / CONNECTED SOFTWARE</p>
+              <p>BLE wearable-to-phone link <span aria-hidden="true">→</span> Android companion app <span aria-hidden="true">→</span> internet and backend <span aria-hidden="true">→</span> trusted-group alerts</p>
+            </div>
+            <p class="planned-path__note">This connected path is not part of the current design-stage build. BLE is a nearby link; remote alerts would also require a connected phone and internet/backend service.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="technology" aria-labelledby="technology-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">03 / FIRST-BUILD HARDWARE</p>
+            <h2 class="section-heading" id="technology-title">A focused first-build design.</h2>
+            <p class="section-lead">The planned hardware is intentionally limited to the components needed to test gesture input, manual activation and local feedback.</p>
+          </div>
+          <div class="hardware-list">
+            <div class="hardware-item">
+              <span class="technical-label">01</span>
+              <div><h3 class="component-heading">ESP32-C3 Super Mini</h3><p>The ESP32-C3 SoC is being evaluated as the controller; the exact board, purchase, pin mapping and board-level testing are pending. It supports Wi-Fi and Bluetooth LE, but the proposed local alert path does not use network connectivity. <a class="text-link" href="https://www.espressif.com/en/products/socs/esp32-c3">Espressif ESP32-C3 specifications</a>.</p></div>
+            </div>
+            <div class="hardware-item">
+              <span class="technical-label">02</span>
+              <div><h3 class="component-heading">MPU6050</h3><p>Accelerometer and gyroscope readings are intended to feed one predefined, rule-based wrist gesture. Calibration and threshold testing are pending.</p></div>
+            </div>
+            <div class="hardware-item">
+              <span class="technical-label">03</span>
+              <div><h3 class="component-heading">Manual SOS button</h3><p>A separate physical input intended to trigger the local response without gesture recognition. Button behavior is pending build and testing.</p></div>
+            </div>
+            <div class="hardware-item">
+              <span class="technical-label">04</span>
+              <div><h3 class="component-heading">Buzzer and LED</h3><p>Planned outputs for audible and visible local feedback after a trigger is accepted. This behavior has not been hardware-tested.</p></div>
+            </div>
+          </div>
+          <p class="technical-note">The proposed first build is limited to local feedback. GPS or location sharing, cellular connectivity, SMS or calling, and automatic emergency-service contact are outside its scope.</p>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="security" aria-labelledby="security-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">04 / SECURITY & PRIVACY</p>
+            <h2 class="section-heading" id="security-title">Trust has to be engineered.</h2>
+            <p class="section-lead">Security and privacy are requirements for the planned connected system, not claims of completed certification or audit.</p>
+          </div>
+          <div class="content-grid">
+            <div>
+              <h3 class="component-heading">Clear boundaries</h3>
+              <p>The local wearable alert is separate from phone connectivity and remote delivery. A BLE connection alone cannot notify distant contacts. Future app and backend states must distinguish saved, queued, accepted, dispatched and acknowledged events.</p>
+            </div>
+            <div>
+              <h3 class="component-heading">Privacy by design</h3>
+              <p>Any future phone-location feature must be permission-based and purpose-limited. Group membership, emergency events, precise location and credentials must not be publicly exposed. Implementation and security testing are still pending.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="status" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">05 / DEVELOPMENT STATUS</p>
+            <h2 class="section-heading" id="status-title">Designed. Not yet validated.</h2>
+            <p class="section-lead">The project is being developed in stages. Planned capabilities will only be described as implemented after real build and test evidence exists.</p>
+          </div>
+          <dl class="status-list">
+            <div><dt>Project definition and architecture</dt><dd>Documented</dd></div>
+            <div><dt>Physical wearable prototype</dt><dd>Pending build</dd></div>
+            <div><dt>Gesture and button validation</dt><dd>Pending testing</dd></div>
+            <div><dt>Android companion app and BLE</dt><dd>Planned</dd></div>
+            <div><dt>Backend and trusted-group alerts</dt><dd>Planned</dd></div>
+            <div><dt>Public Android APK</dt><dd>Not available</dd></div>
+          </dl>
+          <div class="status-validation">
+            <h3 class="component-heading">Planned validation</h3>
+            <p>The proposed test plan covers calibration of the predefined gesture, independent manual-button activation, buzzer/LED response, and false or missed triggers.</p>
+          </div>
+          <p class="status-footnote">No physical build or hardware-test results are available. The connected alert path is not operational.</p>
         </div>
       </section>
     </main>
@@ -92,6 +271,15 @@
     <footer class="site-footer">
       <div class="site-footer__inner container">
         <a class="wordmark" href="#main" aria-label="SANKETRA home">SANKETRA</a>
+        <nav class="site-footer__navigation" aria-label="Footer navigation">
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="#project">Project</a></li>
+            <li><a class="site-footer__link" href="#system">System</a></li>
+            <li><a class="site-footer__link" href="#technology">Technology</a></li>
+            <li><a class="site-footer__link" href="#security">Security</a></li>
+            <li><a class="site-footer__link" href="#status">Status</a></li>
+          </ul>
+        </nav>
         <small class="site-footer__copyright">© 2026 SANKETRA</small>
       </div>
     </footer>
@@ -112,6 +300,15 @@
       </symbol>
       <symbol id="lucide-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+      </symbol>
+      <symbol id="lucide-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+      </symbol>
+      <symbol id="lucide-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 6-12 12" />
+        <path d="m6 6 12 12" />
       </symbol>
       <symbol id="lucide-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 20v2" />
