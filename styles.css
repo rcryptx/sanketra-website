@@ -90,6 +90,7 @@
 html {
   min-width: 320px;
   background: var(--color-page);
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -108,6 +109,23 @@ body {
 
 a {
   color: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: var(--space-3);
+  left: var(--container-padding);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-interactive-border);
+  border-radius: var(--radius-control);
+  background: var(--color-page);
+  color: var(--color-text);
+  transform: translateY(calc(-100% - var(--space-3)));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 .container {
@@ -319,6 +337,10 @@ a {
 }
 
 .site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: var(--color-page);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -331,15 +353,26 @@ a {
 }
 
 .wordmark {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--color-text);
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.17em;
   text-decoration: none;
+  transition: var(--transition-interactive);
+}
+
+@media (hover: hover) {
+  .wordmark:hover {
+    color: var(--color-accent);
+  }
 }
 
 .wordmark:focus-visible,
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.skip-link:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
@@ -361,8 +394,7 @@ a {
   list-style: none;
 }
 
-.main-navigation__list a,
-.site-footer__links a {
+.main-navigation__list a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -448,19 +480,10 @@ a {
 .site-footer__inner {
   display: grid;
   min-height: 72px;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-4);
   padding-block: var(--space-3);
-}
-
-.site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
-  min-width: 0;
 }
 
 .site-footer__copyright {
@@ -533,6 +556,10 @@ a {
     --font-size-technical: 0.75rem;
   }
 
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
   .site-header__inner {
     min-height: 68px;
     flex-wrap: wrap;
@@ -555,19 +582,13 @@ a {
 
   .site-footer__inner {
     min-height: 68px;
-    grid-template-columns: 1fr auto;
-    column-gap: var(--space-3);
-  }
-
-  .site-footer__links {
-    grid-column: 1 / -1;
-    gap: var(--space-2);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button,
-  .text-link {
+  .text-link,
+  .wordmark {
     transition: none;
   }
 }
