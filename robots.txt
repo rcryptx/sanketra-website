@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# No sitemap is declared because no production domain is confirmed yet.
+# Add "Sitemap: <absolute-url>/sitemap.xml" here once the site has a canonical URL.
