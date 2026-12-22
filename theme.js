@@ -9,6 +9,10 @@
   function applyTheme(theme) {
     root.dataset.theme = theme;
     toggle.setAttribute("aria-checked", String(theme === "light"));
+    toggle.setAttribute(
+      "aria-label",
+      theme === "light" ? "Switch to dark theme" : "Switch to light theme"
+    );
     themeColor.setAttribute(
       "content",
       window.getComputedStyle(root).getPropertyValue("--color-page").trim()
