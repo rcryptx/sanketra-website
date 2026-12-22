@@ -215,9 +215,7 @@ It is planned as the nearby link from the wearable to a phone.
 
 ### 5.2 What are the limitations of BLE?
 
-BLE is a **nearby** link, not internet connectivity. It does not reach remote
-contacts, and it has a limited range and low data rate compared with Wi-Fi or
-cellular links. BLE alone cannot send an alert to someone far away.
+BLE is intended for nearby, low-power communication in SANKETRA. Its practical range depends on the hardware, antenna, Bluetooth mode and surrounding environment. Although some BLE implementations support extended range, SANKETRA has not selected or tested a range configuration. BLE alone cannot deliver an alert to remote contacts; that requires the phone and an internet-connected service.
 
 **Status:** Technology constraint; relevant to the planned design.
 
