@@ -1255,7 +1255,7 @@ a {
 
 .hardware-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5);
   border-top: 1px solid var(--color-border);
   padding-top: var(--space-5);
@@ -1292,6 +1292,22 @@ a {
   margin-top: 0.75rem;
 }
 
+.hardware-item__limit {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-caption);
+}
+
+.hardware-item__limit-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-technical);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .hardware-item__status {
   margin: auto 0 0;
   padding-top: var(--space-4);
@@ -1300,6 +1316,28 @@ a {
 .technical-note,
 .status-footnote {
   margin: 1.5rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-caption);
+}
+
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.status-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--font-size-caption);
+}
+
+.roadmap__note {
+  margin: var(--space-4) 0 var(--space-5);
   color: var(--color-muted);
   font-size: var(--font-size-caption);
 }
@@ -1455,6 +1493,38 @@ a {
   color: var(--color-muted);
 }
 
+.resource-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.resource-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.resource-item h3 {
+  margin: 0 0 0.2rem;
+}
+
+.resource-item p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-caption);
+}
+
+.resource-item__link {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-technical);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 900px) {
   .hero__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -1492,6 +1562,18 @@ a {
 
   .flow-phase {
     align-items: flex-start;
+  }
+
+  .hardware-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resource-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .resource-item__link {
+    grid-column: 2;
   }
 
   .connected-path {

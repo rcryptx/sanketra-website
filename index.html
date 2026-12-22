@@ -269,7 +269,8 @@
               </div>
               <h3 class="component-heading">ESP32-C3 Super Mini</h3>
               <p class="hardware-item__purpose">Validates triggers and manages the local alert state</p>
-              <p>The ESP32-C3 SoC is being evaluated as the controller; the exact board, its acquisition, pin mapping and board-level testing are pending. It supports Wi-Fi and Bluetooth LE, but the proposed local alert path does not use network connectivity. <a class="text-link" href="https://www.espressif.com/en/products/socs/esp32-c3">Specifications</a>.</p>
+              <p>The ESP32-C3 SoC is being evaluated as the controller, with the ESP32-C3 Super Mini as the primary board candidate and an ESP32 DevKit as fallback. Board choice, pin mapping and board-level testing are pending. It supports Wi-Fi and Bluetooth LE, but the proposed local alert path does not use network connectivity. <a class="text-link" href="https://www.espressif.com/en/products/socs/esp32-c3">Specifications</a>.</p>
+              <p class="hardware-item__limit"><span class="hardware-item__limit-label">Limitation</span> Board variant and pin mapping are not yet fixed.</p>
               <p class="hardware-item__status"><span class="status-pill status-pill--pending">Pending build</span></p>
             </div>
             <div class="hardware-item">
@@ -280,6 +281,7 @@
               <h3 class="component-heading">MPU6050</h3>
               <p class="hardware-item__purpose">Detects the one predefined wrist gesture</p>
               <p>Accelerometer and gyroscope readings are intended to feed one predefined, rule-based wrist gesture. Calibration and threshold testing are pending.</p>
+              <p class="hardware-item__limit"><span class="hardware-item__limit-label">Limitation</span> One gesture only; thresholds and time window are not calibrated.</p>
               <p class="hardware-item__status"><span class="status-pill status-pill--pending">Pending testing</span></p>
             </div>
             <div class="hardware-item">
@@ -290,6 +292,7 @@
               <h3 class="component-heading">SOS button</h3>
               <p class="hardware-item__purpose">Independent manual trigger without gesture recognition</p>
               <p>A separate physical input intended to trigger the local response without gesture recognition. Button behavior is pending build and testing.</p>
+              <p class="hardware-item__limit"><span class="hardware-item__limit-label">Limitation</span> Press behavior, such as debounce or press duration, is undefined until build.</p>
               <p class="hardware-item__status"><span class="status-pill status-pill--pending">Pending build</span></p>
             </div>
             <div class="hardware-item">
@@ -300,6 +303,7 @@
               <h3 class="component-heading">Buzzer and LED</h3>
               <p class="hardware-item__purpose">Audible and visible local feedback after a trigger is accepted</p>
               <p>Planned outputs for audible and visible local feedback after a trigger is accepted. This behavior has not been hardware-tested.</p>
+              <p class="hardware-item__limit"><span class="hardware-item__limit-label">Limitation</span> Feedback patterns are not yet specified or hardware-tested.</p>
               <p class="hardware-item__status"><span class="status-pill status-pill--pending">Pending testing</span></p>
             </div>
           </div>
@@ -374,6 +378,13 @@
             <h2 class="section-heading" id="status-title">Designed. Not yet validated.</h2>
             <p class="section-lead">The project is being developed in stages. Planned capabilities will only be described as implemented after real build and test evidence exists.</p>
           </div>
+          <div class="status-legend" aria-label="Status terms">
+            <span class="status-legend__item"><span class="status-pill status-pill--completed">Documented</span> written design only</span>
+            <span class="status-legend__item"><span class="status-pill status-pill--pending">Pending</span> not yet built or verified</span>
+            <span class="status-legend__item"><span class="status-pill status-pill--planned">Planned</span> future integration</span>
+            <span class="status-legend__item"><span class="status-pill status-pill--unavailable">Unavailable</span> out of scope or not published</span>
+          </div>
+          <p class="roadmap__note">No hardware, firmware or connected features are implemented yet. The only completed item is the written project definition and architecture.</p>
           <div class="roadmap">
             <div class="roadmap__phase">
               <h3 class="roadmap__title"><span class="status-pill status-pill--completed">Documented</span></h3>
@@ -444,6 +455,26 @@
           <p class="status-footnote">No physical build or hardware-test results are available. The connected alert path is not operational.</p>
         </div>
       </section>
+
+      <section class="page-section content-section" id="resources" aria-labelledby="resources-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">06 / PROJECT RESOURCES</p>
+            <h2 class="section-heading" id="resources-title">Verified links only.</h2>
+            <p class="section-lead">The repository is the only published project resource. Documentation, APK downloads and backend endpoints are not published.</p>
+          </div>
+          <ul class="resource-list">
+            <li class="resource-item">
+              <svg class="icon icon--accent" aria-hidden="true"><use href="#lucide-file-text"></use></svg>
+              <div>
+                <h3 class="component-heading">Source repository</h3>
+                <p>This repository contains the SANKETRA website only.</p>
+              </div>
+              <a class="text-link resource-item__link" href="https://github.com/rcryptx/sanketra-website" target="_blank" rel="noopener noreferrer">github.com/rcryptx/sanketra-website</a>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -456,6 +487,7 @@
             <li><a class="site-footer__link" href="#technology">Technology</a></li>
             <li><a class="site-footer__link" href="#security">Security</a></li>
             <li><a class="site-footer__link" href="#status">Status</a></li>
+            <li><a class="site-footer__link" href="#resources">Resources</a></li>
           </ul>
         </nav>
         <small class="site-footer__copyright">© 2026 SANKETRA</small>
