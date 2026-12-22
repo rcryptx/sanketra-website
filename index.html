@@ -26,35 +26,7 @@
     <meta name="twitter:description" content="A design-stage wearable personal-safety project exploring gesture-based local alerts.">
     <meta name="twitter:image" content="assets/og-image.svg">
     <meta name="twitter:image:alt" content="SANKETRA — Protection, Connected.">
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var theme = null;
-        var storageUnavailable = false;
-
-        try {
-          theme = window.localStorage.getItem("sanketra-theme");
-          if (theme !== "dark" && theme !== "light") {
-            theme = null;
-          }
-        } catch (error) {
-          storageUnavailable = true;
-        }
-
-        var hasPreference = theme !== null;
-        if (!hasPreference) {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches
-            ? "light"
-            : "dark";
-        }
-
-        root.dataset.theme = theme;
-        window.sanketraThemeState = {
-          hasPreference: hasPreference,
-          storageUnavailable: storageUnavailable
-        };
-      })();
-    </script>
+    <script src="theme-init.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
