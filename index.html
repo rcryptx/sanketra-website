@@ -65,6 +65,7 @@
     <script src="theme.js" defer></script>
     <script src="navigation.js" defer></script>
     <script src="faq.js" defer></script>
+    <script src="working-model.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -80,6 +81,7 @@
             <li><a class="main-navigation__link" href="#security">Security</a></li>
             <li><a class="main-navigation__link" href="#status">Status</a></li>
             <li><a class="main-navigation__link" href="#faq">FAQ</a></li>
+            <li><a class="main-navigation__link" href="#working-model">Working Model</a></li>
           </ul>
           <details class="mobile-navigation">
             <summary class="mobile-navigation__summary">
@@ -100,6 +102,7 @@
               <li><a class="main-navigation__link" href="#security">Security</a></li>
               <li><a class="main-navigation__link" href="#status">Status</a></li>
               <li><a class="main-navigation__link" href="#faq">FAQ</a></li>
+              <li><a class="main-navigation__link" href="#working-model">Working Model</a></li>
             </ul>
           </details>
           <button
@@ -1003,6 +1006,366 @@
           </div>
         </div>
       </section>
+
+      <section class="page-section content-section" id="working-model" aria-labelledby="working-model-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">08 / WORKING MODEL</p>
+            <h2 class="section-heading" id="working-model-title">How SANKETRA is intended to work.</h2>
+            <p class="section-lead">A design-stage visual model of the proposed alert flow. Nothing here is implemented, tested, or verified — it is a conceptual presentation only.</p>
+          </div>
+
+          <div class="working-model" role="region" aria-label="SANKETRA working model slides">
+            <div class="working-model__status">
+              <span class="badge">Design-stage concept · not built or validated</span>
+            </div>
+
+            <div class="working-model__viewport">
+              <div class="working-model__track" role="region" aria-roledescription="slide carousel" aria-label="Working model slides" aria-live="polite">
+
+                <!-- Slide 1 — System Overview -->
+                <div class="working-model__slide" id="wm-slide-1" tabindex="-1" aria-hidden="false">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">01</p>
+                      <h3 class="wm-slide__heading">System Overview</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-panel">
+                        <svg class="wm-icon wm-icon--wearable"><use href="#lucide-watch"></use></svg>
+                        <div>
+                          <h4 class="wm-panel__title">Wearable device</h4>
+                          <p class="wm-panel__caption">Wrist-worn · local alert · gesture or button trigger</p>
+                        </div>
+                      </div>
+                      <div class="wm-connector wm-connector--horizontal" aria-hidden="true"></div>
+                      <div class="wm-panel">
+                        <svg class="wm-icon wm-icon--phone"><use href="#lucide-phone"></use></svg>
+                        <div>
+                          <h4 class="wm-panel__title">Smartphone</h4>
+                          <p class="wm-panel__caption">BLE link · GPS location · alert relay</p>
+                        </div>
+                      </div>
+                      <div class="wm-connector wm-connector--horizontal" aria-hidden="true"></div>
+                      <div class="wm-panel">
+                        <svg class="wm-icon wm-icon--users"><use href="#lucide-users"></use></svg>
+                        <div>
+                          <h4 class="wm-panel__title">Trusted contacts</h4>
+                          <p class="wm-panel__caption">2–20 members · remote notification</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">Planned architecture · not implemented · hardware and app pending build</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2 — Wearable Hardware -->
+                <div class="working-model__slide" id="wm-slide-2" tabindex="-1" aria-hidden="true">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">02</p>
+                      <h3 class="wm-slide__heading">Wearable Hardware</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-hardware-grid">
+                        <div class="wm-component">
+                          <svg class="wm-icon wm-icon--cpu"><use href="#lucide-cpu"></use></svg>
+                          <div>
+                            <h4 class="wm-component__title">ESP32-C3 controller</h4>
+                            <p class="wm-component__caption">Primary board candidate · Super Mini · DevKit fallback</p>
+                          </div>
+                        </div>
+                        <div class="wm-component">
+                          <svg class="wm-icon wm-icon--motion"><use href="#lucide-activity"></use></svg>
+                          <div>
+                            <h4 class="wm-component__title">MPU6050 motion sensor</h4>
+                            <p class="wm-component__caption">3-axis accelerometer + 3-axis gyroscope · I²C</p>
+                          </div>
+                        </div>
+                        <div class="wm-component">
+                          <svg class="wm-icon wm-icon--button"><use href="#lucide-toggle-right"></use></svg>
+                          <div>
+                            <h4 class="wm-component__title">Physical SOS button</h4>
+                            <p class="wm-component__caption">Independent manual trigger · separate input path</p>
+                          </div>
+                        </div>
+                        <div class="wm-component">
+                          <svg class="wm-icon wm-icon--feedback"><use href="#lucide-zap"></use></svg>
+                          <div>
+                            <h4 class="wm-component__title">Buzzer and LED</h4>
+                            <p class="wm-component__caption">Local audible and visible feedback</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">Conceptual hardware architecture · not verified wiring · no physical build yet</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 3 — Gesture Detection -->
+                <div class="working-model__slide" id="wm-slide-3" tabindex="-1" aria-hidden="true">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">03</p>
+                      <h3 class="wm-slide__heading">Gesture Detection</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-flowchart">
+                        <div class="wm-node wm-node--start">
+                          <svg class="wm-icon wm-icon--motion"><use href="#lucide-activity"></use></svg>
+                          <span>MPU6050 motion input</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--process">
+                          <svg class="wm-icon wm-icon--cpu"><use href="#lucide-cpu"></use></svg>
+                          <span>ESP32-C3 reads sensor data</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--decision">
+                          <svg class="wm-icon wm-icon--shield-alert"><use href="#lucide-shield-alert"></use></svg>
+                          <span>Rule-based match?<br>threshold + time window</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--process wm-node--yes">
+                          <span>Recognized gesture<br>triggers SOS process</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--end">
+                          <span>SOS trigger accepted</span>
+                        </div>
+                        <div class="wm-flowchart__branch">
+                          <div class="wm-flowchart__branch-label">Separate trigger</div>
+                          <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                          <div class="wm-node wm-node--process">
+                            <svg class="wm-icon wm-icon--button"><use href="#lucide-toggle-right"></use></svg>
+                            <span>Manual SOS button</span>
+                          </div>
+                          <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                          <div class="wm-node wm-node--end">
+                            <span>SOS trigger accepted</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">Rule-based · not AI or machine learning · thresholds not calibrated · pending testing</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 4 — Local SOS Response -->
+                <div class="working-model__slide" id="wm-slide-4" tabindex="-1" aria-hidden="true">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">04</p>
+                      <h3 class="wm-slide__heading">Local SOS Response</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-flowchart">
+                        <div class="wm-node wm-node--start">
+                          <span>SOS trigger reaches<br>ESP32-C3 controller</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--process">
+                          <svg class="wm-icon wm-icon--feedback"><use href="#lucide-zap"></use></svg>
+                          <span>Local buzzer sounds<br>LED lights</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--end wm-node--highlight">
+                          <span>User is alerted locally<br>without internet dependency</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">Design intention · local path works without Wi-Fi or internet · awaiting hardware validation</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 5 — Phone and BLE Communication -->
+                <div class="working-model__slide" id="wm-slide-5" tabindex="-1" aria-hidden="true">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">05</p>
+                      <h3 class="wm-slide__heading">Phone and BLE Communication</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-panel">
+                        <svg class="wm-icon wm-icon--wearable"><use href="#lucide-watch"></use></svg>
+                        <div>
+                          <h4 class="wm-panel__title">Wearable</h4>
+                          <p class="wm-panel__caption">BLE wireless link</p>
+                        </div>
+                      </div>
+                      <div class="wm-connector wm-connector--horizontal" aria-hidden="true"></div>
+                      <div class="wm-panel wm-panel--active">
+                        <svg class="wm-icon wm-icon--phone"><use href="#lucide-phone"></use></svg>
+                        <div>
+                          <h4 class="wm-panel__title">Smartphone</h4>
+                          <p class="wm-panel__caption">Receives alert via BLE · provides GPS location</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">BLE is nearby communication only · not direct remote delivery · app not built</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 6 — Remote Alert Delivery -->
+                <div class="working-model__slide" id="wm-slide-6" tabindex="-1" aria-hidden="true">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">06</p>
+                      <h3 class="wm-slide__heading">Remote Alert Delivery</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-flowchart">
+                        <div class="wm-node wm-node--start">
+                          <svg class="wm-icon wm-icon--phone"><use href="#lucide-phone"></use></svg>
+                          <span>Phone obtains<br>GPS location</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--process">
+                          <span>Connected app forwards<br>alert to backend</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--process">
+                          <span>Backend processes alert<br>with location + timestamp</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--end">
+                          <span>Trusted group notified<br>(2–20 members)</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">Requires internet + operational app/backend · none of this is operational · no emergency-services contact</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 7 — Complete End-to-End Flow -->
+                <div class="working-model__slide" id="wm-slide-7" tabindex="-1" aria-hidden="true">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">07</p>
+                      <h3 class="wm-slide__heading">Complete End-to-End Flow</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-flowchart wm-flowchart--wide">
+                        <div class="wm-node wm-node--start">
+                          <span>Gesture or<br>manual SOS</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--process">
+                          <svg class="wm-icon wm-icon--cpu"><use href="#lucide-cpu"></use></svg>
+                          <span>ESP32-C3</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--branch">
+                          <span>Local response</span>
+                        </div>
+                        <div class="wm-arrow wm-arrow--down" aria-hidden="true"></div>
+                        <div class="wm-node wm-node--process">
+                          <svg class="wm-icon wm-icon--feedback"><use href="#lucide-zap"></use></svg>
+                          <span>Buzzer + LED</span>
+                        </div>
+                        <div class="wm-flowchart__remote">
+                          <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                          <div class="wm-node wm-node--process">
+                            <svg class="wm-icon wm-icon--wifi"><use href="#lucide-wifi"></use></svg>
+                            <span>BLE → smartphone</span>
+                          </div>
+                          <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                          <div class="wm-node wm-node--process">
+                            <svg class="wm-icon wm-icon--phone"><use href="#lucide-phone"></use></svg>
+                            <span>GPS location</span>
+                          </div>
+                          <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                          <div class="wm-node wm-node--process">
+                            <span>Internet / backend</span>
+                          </div>
+                          <div class="wm-arrow wm-arrow--right" aria-hidden="true"></div>
+                          <div class="wm-node wm-node--end">
+                            <span>Trusted contacts</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">Local branch · remote branch requires phone + internet/backend · all planned, not operational</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 8 — System Limitations and Future Scope -->
+                <div class="working-model__slide" id="wm-slide-8" tabindex="-1" aria-hidden="true">
+                  <div class="wm-slide__inner">
+                    <div class="wm-slide__header">
+                      <p class="wm-slide__index">08</p>
+                      <h3 class="wm-slide__heading">Limitations and Future Scope</h3>
+                    </div>
+                    <div class="wm-slide__visual">
+                      <div class="wm-limitations">
+                        <div class="wm-limitation">
+                          <h4 class="wm-limitation__title">Phone-dependent GPS</h4>
+                          <p>Location comes from the paired phone — not from the wearable. No independent GPS module.</p>
+                        </div>
+                        <div class="wm-limitation">
+                          <h4 class="wm-limitation__title">BLE proximity requirement</h4>
+                          <p>BLE is a nearby link only. Remote contacts cannot be reached without the phone and internet.</p>
+                        </div>
+                        <div class="wm-limitation">
+                          <h4 class="wm-limitation__title">Internet requirement</h4>
+                          <p>Remote alerts need an operational app and backend service. None is implemented yet.</p>
+                        </div>
+                        <div class="wm-limitation">
+                          <h4 class="wm-limitation__title">Testing pending</h4>
+                          <p>Hardware, firmware, app and backend functionality have not been built or validated.</p>
+                        </div>
+                        <div class="wm-limitation">
+                          <h4 class="wm-limitation__title">Future possibilities</h4>
+                          <p>Android app, backend, trusted-group notifications — described as planned, never as available.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wm-slide__note">
+                      <p class="wm-planned">No automatic emergency-service contact · no claim of current implementation · design-stage only</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="working-model__nav">
+              <button class="wm-nav-button wm-nav-button--prev" aria-label="Previous slide" disabled>
+                <svg class="wm-icon wm-icon--arrow"><use href="#lucide-arrow-left"></use></svg>
+                <span class="visually-hidden">Previous slide</span>
+              </button>
+              <div class="wm-nav-indicators" role="tablist" aria-label="Slide indicators">
+                <button class="wm-indicator wm-indicator--active" role="tab" aria-selected="true" aria-label="Slide 1 of 8 — System Overview"></button>
+                <button class="wm-indicator" role="tab" aria-selected="false" aria-label="Slide 2 of 8 — Wearable Hardware"></button>
+                <button class="wm-indicator" role="tab" aria-selected="false" aria-label="Slide 3 of 8 — Gesture Detection"></button>
+                <button class="wm-indicator" role="tab" aria-selected="false" aria-label="Slide 4 of 8 — Local SOS Response"></button>
+                <button class="wm-indicator" role="tab" aria-selected="false" aria-label="Slide 5 of 8 — Phone and BLE Communication"></button>
+                <button class="wm-indicator" role="tab" aria-selected="false" aria-label="Slide 6 of 8 — Remote Alert Delivery"></button>
+                <button class="wm-indicator" role="tab" aria-selected="false" aria-label="Slide 7 of 8 — Complete End-to-End Flow"></button>
+                <button class="wm-indicator" role="tab" aria-selected="false" aria-label="Slide 8 of 8 — Limitations and Future Scope"></button>
+              </div>
+              <button class="wm-nav-button wm-nav-button--next" aria-label="Next slide">
+                <svg class="wm-icon wm-icon--arrow"><use href="#lucide-arrow-right"></use></svg>
+                <span class="visually-hidden">Next slide</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -1017,6 +1380,7 @@
             <li><a class="site-footer__link" href="#status">Status</a></li>
             <li><a class="site-footer__link" href="#resources">Resources</a></li>
             <li><a class="site-footer__link" href="#faq">FAQ</a></li>
+            <li><a class="site-footer__link" href="#working-model">Working Model</a></li>
           </ul>
         </nav>
         <small class="site-footer__copyright">© 2026 SANKETRA</small>
@@ -1099,6 +1463,37 @@
       </symbol>
       <symbol id="lucide-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 14h6l-1 9 11-13h-6l1-9-11 13z" />
+      </symbol>
+      <symbol id="lucide-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="7" />
+        <polyline points="12 9 12 12 13.5 13.5" />
+      </symbol>
+      <symbol id="lucide-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 0 7h0.18" />
+      </symbol>
+      <symbol id="lucide-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+        <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+        <line x1="12" y1="20" x2="12" y2="20" />
+      </symbol>
+      <symbol id="lucide-shield-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="lucide-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <symbol id="lucide-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </symbol>
+      <symbol id="lucide-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
       </symbol>
     </svg>
   </body>
