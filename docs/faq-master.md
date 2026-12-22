@@ -16,8 +16,7 @@ firmware, Android app or backend is implemented or tested yet.** Whenever an
 answer says "the wearable", "the app" or "the backend", it refers to the
 intended design unless it explicitly says otherwise.
 
-Source links point to the entries in
-[`docs/research-register.md`](research-register.md).
+External technical sources are linked directly in the relevant answers and documented in docs/research-register.md.
 
 ---
 
@@ -101,7 +100,7 @@ built.
 
 The primary controller candidate is the **ESP32-C3 Super Mini**, with an
 **ESP32 DevKit** as the fallback board. The ESP32-C3 is a single-core RISC-V
-microcontroller running at up to 160 MHz with 400 KB of internal RAM, and it
+microcontroller running at up to 160 MHz with 400 KB of on-chip SRAM, and it
 includes Wi-Fi and Bluetooth 5 (LE)
 ([Espressif](https://www.espressif.com/en/products/socs/esp32-c3)).
 
@@ -154,7 +153,7 @@ wearable.
 
 ### 4.1 What are the two trigger methods?
 
-There are two independent trigger paths. **Input 1** is a wrist gesture detected
+There are two separate trigger methods. **Input 1** is a wrist gesture detected
 by the MPU6050. **Input 2** is a physical SOS button. Both are designed to feed
 the controller, which then produces the local response. They are independent so
 that a manual press does not depend on gesture detection working.
@@ -283,9 +282,7 @@ the app to scan for and connect to the wearable
 ([Android BLE](https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview)).
 **Location permissions** are needed to attach location to an alert: Android
 separates approximate (`ACCESS_COARSE_LOCATION`) from precise
-(`ACCESS_FINE_LOCATION`), and background location needs a separate permission,
-`ACCESS_BACKGROUND_LOCATION`, which on Android 11 and later is granted from
-system settings
+(`ACCESS_FINE_LOCATION`). If the app needs to access location while running in the background, Android requires the appropriate background-location permission and applies additional restrictions. The exact permission requirements will depend on the final app architecture.
 ([location permissions](https://developer.android.com/develop/sensors-and-location/location/permissions),
 [background location](https://developer.android.com/develop/sensors-and-location/location/background)).
 These are design requirements; the app does not request any permission today.
@@ -432,7 +429,7 @@ triggers. No physical build or hardware-test results are available yet.
 
 ### 9.5 What is the trusted group, and is it implemented?
 
-A trusted group of 2–20 people is a planned feature for remote alerts. It is
+A trusted group of 2–20 people is a SANKETRA project design target for remote alerts, not a platform limit. It is
 not implemented. Notifications to that group depend on the unbuilt phone app
 and backend.
 

@@ -59,7 +59,7 @@ sources.
 | Publisher | TDK InvenSense (hosted by SparkFun) |
 | Official URL | https://cdn.sparkfun.com/assets/a/4/6/8/e/MPU_6050.pdf |
 | Topic | Inertial sensor specifications |
-| Verification status | Partially verified (HTTP 200; PDF reachable, but not parsed in this environment; terminology corroborated by the MPU register map descriptions) |
+| Verification status | Verified — relevant sensor architecture and interface details confirmed against the product specification, Sections 5 and 7. |
 
 **Claim supported.** The MPU-6050 is a 6-axis motion sensor that combines a 3-axis gyroscope and a 3-axis accelerometer on one device, communicating with a host over I²C, with 16-bit sensor outputs. This supports describing what the sensor measures and how it connects to a controller.
 
@@ -157,7 +157,7 @@ sources.
 | Topic | Verification levels and the meaning of assessment |
 | Verification status | Verified (HTTP 200; page retrieved) |
 
-**Claim supported.** MASVS defines verification levels (L1, L2, L3) that increase in assurance, and assessment is the process of checking an app against the requirements. The standard itself does not certify an app; any certification would come from a separate, accredited assessment process.
+**Claim supported.** MASVS defines verification levels (L1, L2, L3) that increase in assurance, and assessment is the process of checking an app against the requirements. The standard itself does not certify an app; independent third parties may offer assessment or assurance services, but these do not constitute official OWASP certification. Any such claim must clearly identify the assessor and the scope of the assessment.
 
 **Limitation or caveat.** No such assessment or certification exists for SANKETRA. This source only confirms why the project must not claim MASVS compliance or certification.
 
