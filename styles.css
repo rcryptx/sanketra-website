@@ -1617,3 +1617,118 @@ a {
     padding: 1rem;
   }
 }
+
+/* W07 FAQ section */
+.faq-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.faq-category {
+  min-width: 0;
+}
+
+.faq-category__title {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+  font-size: var(--font-size-component);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: var(--line-height-heading);
+}
+
+.faq-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.faq-item {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-item__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-interactive);
+}
+
+.faq-item__button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-control);
+}
+
+@media (hover: hover) {
+  .faq-item__button:hover {
+    color: var(--color-accent);
+  }
+}
+
+.faq-item__question {
+  font-weight: var(--font-weight-medium);
+}
+
+.faq-item__chevron {
+  width: 0;
+  height: 0;
+  flex: none;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 6px solid currentColor;
+  transition: transform 140ms ease;
+}
+
+.faq-item[open] .faq-item__chevron {
+  transform: rotate(180deg);
+}
+
+.faq-item__answer {
+  padding: var(--space-3) 0 var(--space-3);
+  color: var(--color-muted);
+}
+
+.faq-item__answer p {
+  margin: 0 0 var(--space-3);
+}
+
+.faq-item__answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-item__status {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-caption);
+  font-family: var(--font-mono);
+}
+
+.faq-item__status strong {
+  color: var(--color-text);
+}
+
+@media (max-width: 700px) {
+  .faq-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
