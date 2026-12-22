@@ -1,0 +1,20 @@
+# SANKETRA .gitignore
+
+
+# Project-specific untracked directories
+backups/
+superpowers/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node.js (if applicable in future)
+node_modules/
+npm-debug.log*

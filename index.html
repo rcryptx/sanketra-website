@@ -5,7 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#002b36">
     <title>SANKETRA — Wearable-Based Personal Safety Project</title>
-    <meta name="description" content="SANKETRA is a design-stage wearable personal-safety project exploring a wrist gesture and manual SOS button for a proposed local alert. Hardware assembly and validation are pending.">
+        <meta name="description" content="SANKETRA is a design-stage wearable personal-safety project exploring a wrist gesture and manual SOS button for a proposed local alert.">
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://sanketra.com/">
+        <meta property="og:title" content="SANKETRA — Protection, Connected.">
+        <meta property="og:description" content="A design-stage wearable personal-safety project exploring gesture-based local alerts.">
+        <meta property="og:image" content="assets/og-image.jpg">
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="https://sanketra.com/">
+        <meta property="twitter:title" content="SANKETRA — Protection, Connected.">
+        <meta property="twitter:description" content="A design-stage wearable personal-safety project exploring gesture-based local alerts.">
+        <meta property="twitter:image" content="assets/og-image.jpg">
     <script>
       (function () {
         var root = document.documentElement;
@@ -218,7 +232,7 @@
             <div class="hardware-item">
               <span class="technical-label">04</span>
               <div><h3 class="component-heading">Buzzer and LED</h3><p>Planned outputs for audible and visible local feedback after a trigger is accepted. This behavior has not been hardware-tested.</p></div>
-            </div>
+          </div>
           </div>
           <p class="technical-note">The proposed first build is limited to local feedback. GPS or location sharing, cellular connectivity, SMS or calling, and automatic emergency-service contact are outside its scope.</p>
         </div>
@@ -252,12 +266,30 @@
             <p class="section-lead">The project is being developed in stages. Planned capabilities will only be described as implemented after real build and test evidence exists.</p>
           </div>
           <dl class="status-list">
-            <div><dt>Project definition and architecture</dt><dd>Documented</dd></div>
-            <div><dt>Physical wearable prototype</dt><dd>Pending build</dd></div>
-            <div><dt>Gesture and button validation</dt><dd>Pending testing</dd></div>
-            <div><dt>Android companion app and BLE</dt><dd>Planned</dd></div>
-            <div><dt>Backend and trusted-group alerts</dt><dd>Planned</dd></div>
-            <div><dt>Public Android APK</dt><dd>Not available</dd></div>
+            <div>
+              <dt>Project definition and architecture</dt>
+              <dd class="status-pill status-pill--completed">Documented</dd>
+            </div>
+            <div>
+              <dt>Physical wearable prototype</dt>
+              <dd class="status-pill status-pill--pending">Pending build</dd>
+            </div>
+            <div>
+              <dt>Gesture and button validation</dt>
+              <dd class="status-pill status-pill--pending">Pending testing</dd>
+            </div>
+            <div>
+              <dt>Android companion app and BLE</dt>
+              <dd class="status-pill status-pill--planned">Planned</dd>
+            </div>
+            <div>
+              <dt>Backend and trusted-group alerts</dt>
+              <dd class="status-pill status-pill--planned">Planned</dd>
+            </div>
+            <div>
+              <dt>Public Android APK</dt>
+              <dd class="status-pill status-pill--unavailable">Not available</dd>
+            </div>
           </dl>
           <div class="status-validation">
             <h3 class="component-heading">Planned validation</h3>
