@@ -5,21 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#002b36">
     <title>SANKETRA — Wearable-Based Personal Safety Project</title>
-        <meta name="description" content="SANKETRA is a design-stage wearable personal-safety project exploring a wrist gesture and manual SOS button for a proposed local alert.">
+    <meta name="description" content="SANKETRA is a design-stage wearable personal-safety project: a wrist gesture or manual SOS button intended to raise a local alert, with a phone-connected alert pathway planned.">
 
-        <!-- Open Graph / Facebook -->
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="https://sanketra.com/">
-        <meta property="og:title" content="SANKETRA — Protection, Connected.">
-        <meta property="og:description" content="A design-stage wearable personal-safety project exploring gesture-based local alerts.">
-        <meta property="og:image" content="assets/og-image.jpg">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-        <!-- Twitter -->
-        <meta property="twitter:card" content="summary_large_image">
-        <meta property="twitter:url" content="https://sanketra.com/">
-        <meta property="twitter:title" content="SANKETRA — Protection, Connected.">
-        <meta property="twitter:description" content="A design-stage wearable personal-safety project exploring gesture-based local alerts.">
-        <meta property="twitter:image" content="assets/og-image.jpg">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SANKETRA — Protection, Connected.">
+    <meta property="og:description" content="A design-stage wearable personal-safety project exploring gesture-based local alerts.">
+    <meta property="og:image" content="assets/og-image.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SANKETRA — Protection, Connected.">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SANKETRA — Protection, Connected.">
+    <meta name="twitter:description" content="A design-stage wearable personal-safety project exploring gesture-based local alerts.">
+    <meta name="twitter:image" content="assets/og-image.svg">
+    <meta name="twitter:image:alt" content="SANKETRA — Protection, Connected.">
     <script>
       (function () {
         var root = document.documentElement;
@@ -116,16 +121,31 @@
 
         <main class="page-main" id="main">
       <section class="hero page-section" aria-labelledby="page-title">
-        <div class="container">
-          <p class="eyebrow">Wearable-based personal safety project</p>
-          <h1 class="page-title" id="page-title">Protection,<br>Connected.</h1>
-          <p class="supporting-statement">A connection that matters when it matters most.</p>
-          <p class="hero-description">SANKETRA explores a simple way to trigger a local alert through a deliberate wrist gesture or a manual SOS button.</p>
-          <p class="hero-status"><span class="badge">Physical build and validation pending</span></p>
-          <div class="hero-actions">
-            <a class="button button--primary" href="#system">Explore the system</a>
-            <a class="button button--text" href="#status">View project status</a>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="eyebrow">Wearable-based personal safety project</p>
+            <h1 class="page-title" id="page-title">Protection,<br>Connected.</h1>
+            <p class="supporting-statement">A connection that matters when it matters most.</p>
+            <p class="hero-description">SANKETRA explores a wearable that raises a local alert through a deliberate wrist gesture or a manual SOS button.</p>
+            <p class="hero-status"><span class="badge">Physical build and validation pending</span></p>
+            <div class="hero-actions">
+              <a class="button button--primary" href="#system">Explore the system</a>
+              <a class="button button--secondary" href="#status">View development status</a>
+            </div>
           </div>
+          <figure class="hero-visual" aria-hidden="true">
+            <div class="hero-visual__panel">
+              <img class="hero-visual__art" src="assets/hero-circuit.svg" alt="" width="900" height="680" decoding="async">
+              <div class="hero-visual__meta">
+                <span class="hero-visual__corner hero-visual__corner--tl"></span>
+                <span class="hero-visual__corner hero-visual__corner--tr"></span>
+                <span class="hero-visual__corner hero-visual__corner--bl"></span>
+                <span class="hero-visual__corner hero-visual__corner--br"></span>
+                <p class="hero-visual__label">FIRST-BUILD SIGNAL PATH</p>
+                <p class="hero-visual__caption">MPU6050 / SOS button → ESP32-C3 → buzzer / LED</p>
+              </div>
+            </div>
+          </figure>
         </div>
       </section>
 
@@ -158,6 +178,7 @@
 
           <div class="system-flow" role="group" aria-label="Proposed first-build signal path">
             <p class="flow-phase"><span class="flow-phase__index">01</span> Wearable device · local alert path</p>
+            <p class="flow-status">Prototype concept · designed, not yet built or validated</p>
             <div class="system-flow__inputs">
               <article class="flow-step">
                 <p class="technical-label">INPUT 01 / MOTION</p>
@@ -197,7 +218,6 @@
                 </div>
               </div>
             </div>
-            <p class="flow-status">First-build design path · physical assembly and validation pending</p>
           </div>
 
           <div class="planned-section">
@@ -292,18 +312,58 @@
           <div class="section-header">
             <p class="section-kicker">04 / SECURITY & PRIVACY</p>
             <h2 class="section-heading" id="security-title">Trust has to be engineered.</h2>
-            <p class="section-lead">Security and privacy are requirements for the planned connected system, not claims of completed certification or audit.</p>
+            <p class="section-lead">These are engineering requirements for the system being designed. They are not implemented, verified or certified security controls.</p>
           </div>
-          <div class="content-grid">
-            <div>
-              <h3 class="component-heading">Clear boundaries</h3>
-              <p>The local wearable alert is separate from phone connectivity and remote delivery. A BLE connection alone cannot notify distant contacts. Future app and backend states must distinguish saved, queued, accepted, dispatched and acknowledged events.</p>
-            </div>
-            <div>
-              <h3 class="component-heading">Privacy by design</h3>
-              <p>Any future phone-location feature must be permission-based and purpose-limited. Group membership, emergency events, precise location and credentials must not be publicly exposed. Implementation and security testing are still pending.</p>
-            </div>
-          </div>
+          <p class="security-state">
+            <span class="status-pill status-pill--completed">Design requirement only</span>
+            <span class="status-pill status-pill--pending">Implementation pending</span>
+            <span class="status-pill status-pill--unavailable">No audit or certification</span>
+          </p>
+          <ol class="security-list">
+            <li class="security-item">
+              <div class="security-item__head">
+                <span class="security-item__index">01</span>
+                <h3 class="component-heading">SOS message integrity</h3>
+              </div>
+              <p>An alert carried between phone and backend should be tamper-evident and bound to a single authenticated event. Duplicate or replayed alerts must not trigger repeated notifications.</p>
+            </li>
+            <li class="security-item">
+              <div class="security-item__head">
+                <span class="security-item__index">02</span>
+                <h3 class="component-heading">Trusted-contact access control</h3>
+              </div>
+              <p>A contact should only see alerts from groups they belong to and are explicitly authorised for. Group membership and contact permissions must be enforced server-side, not inferred by the client.</p>
+            </li>
+            <li class="security-item">
+              <div class="security-item__head">
+                <span class="security-item__index">03</span>
+                <h3 class="component-heading">Location privacy</h3>
+              </div>
+              <p>Any location shared with a trusted group must be purpose-limited to the alert it belongs to. Precise location must not be retained longer than the event requires or exposed publicly.</p>
+            </li>
+            <li class="security-item">
+              <div class="security-item__head">
+                <span class="security-item__index">04</span>
+                <h3 class="component-heading">Permission minimization</h3>
+              </div>
+              <p>Phone permissions should be requested only when a feature needs them, explained in context, and refusable without disabling the local wearable alert path.</p>
+            </li>
+            <li class="security-item">
+              <div class="security-item__head">
+                <span class="security-item__index">05</span>
+                <h3 class="component-heading">Secure communication design</h3>
+              </div>
+              <p>Connected paths are designed around transport encryption and authenticated endpoints. BLE is a nearby link and is not treated as a secure channel to remote contacts.</p>
+            </li>
+            <li class="security-item">
+              <div class="security-item__head">
+                <span class="security-item__index">06</span>
+                <h3 class="component-heading">Testing and threat modeling</h3>
+              </div>
+              <p>The planned approach starts with a threat model covering spoofed alerts, unauthorized group access, replay and location over-sharing before implementation and security testing begin.</p>
+            </li>
+          </ol>
+          <p class="security-note">None of these controls are implemented or tested yet. No security certification or third-party audit exists for SANKETRA.</p>
         </div>
       </section>
 
